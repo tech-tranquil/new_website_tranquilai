@@ -40,9 +40,9 @@ export default function DeleteAccountContent() {
         <li>Gratitude entries</li>
         <li>Mood logs</li>
         <li>Goals and progress</li>
-        <li>Sleep data synced to Tranquil</li>
         <li>Notification tokens</li>
         <li>Subscription records held by Tranquil</li>
+        <li>Your sign-in record with our authentication provider (Firebase)</li>
       </ul>
       <p className={pCls}>
         Deletion is immediate in our live database. Backups are overwritten within 14 days. See our{" "}
@@ -52,13 +52,25 @@ export default function DeleteAccountContent() {
         for more.
       </p>
 
-      <h2 className={h2Cls}>What is not affected</h2>
-      <p className={pCls}>
-        Subscriptions are billed by Google Play or the App Store, so deleting your account does{" "}
-        <strong>not</strong> cancel billing. Cancel first in Play Store → Subscriptions, or in
-        Settings → Apple ID → Subscriptions. Purchase records are kept by Google or Apple under
-        their own policies.
-      </p>
+      <h2 className={h2Cls}>What is not deleted or kept elsewhere</h2>
+      <ul className={ulCls}>
+        <li>
+          Subscriptions are billed by Google Play or the App Store, so deleting your account does{" "}
+          <strong>not</strong> cancel billing. Cancel first in Play Store → Subscriptions, or in
+          Settings → Apple ID → Subscriptions.
+        </li>
+        <li>Purchase records are held by Google or Apple under their own policies.</li>
+        <li>Server logs are rotated automatically and are not kept indefinitely.</li>
+        <li>Database backups are overwritten within 14 days.</li>
+        <li>
+          Copies held by OpenAI/OpenRouter (AI processing), Resend (email delivery logs) and Meta
+          (app event data) are kept under their own retention policies.
+        </li>
+        <li>
+          Sleep data is stored only on your device, in Apple Health or Health Connect. Remove it
+          there or by uninstalling the app.
+        </li>
+      </ul>
 
       <h2 className={h2Cls}>Delete with this form</h2>
       <noscript>

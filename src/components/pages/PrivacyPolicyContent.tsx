@@ -43,12 +43,17 @@ export default function PrivacyPolicyContent() {
           rest), prompt journals, gratitude entries, mood logs and goals.
         </li>
         <li>
-          <strong>Sleep data</strong> from Apple Health or Health Connect. We read it only with
-          your permission, and only sleep sessions.
+          <strong>Sleep data:</strong> with your permission, the app reads sleep sessions from, and
+          writes sleep sessions to, Apple Health or Health Connect. This data stays on your device
+          and is not sent to our servers.
         </li>
         <li>
           <strong>Device information:</strong> your push-notification token, and device and app
           information (model, OS version, app version).
+        </li>
+        <li>
+          <strong>Logs:</strong> our application and proxy server logs may include your user ID
+          and IP address. They are rotated automatically.
         </li>
         <li>
           <strong>Subscription status and store transaction identifiers.</strong> We never
@@ -82,6 +87,11 @@ export default function PrivacyPolicyContent() {
         We do <strong>not</strong> sell your personal data.
       </p>
 
+      <p className={pCls}>
+        <strong>Where data is processed:</strong> our service providers, such as OpenAI, may
+        process data outside India.
+      </p>
+
       <h2 className={h2Cls}>4. Security</h2>
       <p className={pCls}>
         We use HTTPS everywhere, store passwords hashed, encrypt journals at rest and restrict
@@ -91,7 +101,12 @@ export default function PrivacyPolicyContent() {
       <h2 className={h2Cls}>5. Retention and deletion</h2>
       <p className={pCls}>
         We keep your data while your account is active. When you delete your account, your data
-        is deleted from our live database, and backups rotate out within 14 days. You can delete
+        is deleted immediately from our live database, and database backups are overwritten within 14
+        days. Server logs are rotated automatically by size and are not kept indefinitely. Third
+        parties keep their own copies under their own policies: OpenAI and OpenRouter (AI
+        processing), Resend (email delivery logs), Meta (app event data), and Google Play and Apple
+        (purchase records). Sleep data stays on your device; remove it in Apple Health or Health
+        Connect, or by uninstalling the app. You can delete
         your account in the app or on our{" "}
         <Link href="/delete-account" className={linkCls}>account deletion page</Link>.
       </p>

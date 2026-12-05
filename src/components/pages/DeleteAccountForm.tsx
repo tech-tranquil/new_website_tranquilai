@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { API_BASE_URL } from "@/lib/constants";
 
 type Step = "email" | "code" | "done";
@@ -41,6 +41,13 @@ export default function DeleteAccountForm() {
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const inFlight = useRef(false);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const otpRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (step === "code") otpRef.current?.focus();
+    else if (step === "email") emailRef.current?.focus();
+  }, [step]);
 
   const cleanEmail = email.trim().toLowerCase();
 
@@ -69,9 +76,15 @@ export default function DeleteAccountForm() {
       const r = await post("/requestDeleteOTP", { email: cleanEmail });
       if (r.status === 200) {
         setStep("code");
-        if (resend) setInfo("A new code has been sent.");
+        if (resend) {
+          setOtp("");
+          setConfirmed(false);
+          setInfo("A new code has been sent.");
+          otpRef.current?.focus();
+        }
       } else if (r.status === 404) setError(NOT_FOUND);
       else if (r.status === 429) setError(RATE_LIMIT);
+      else if (r.status >= 500) setError(GENERIC);
       else setError(r.apiError ?? GENERIC);
     });
 
@@ -90,6 +103,9 @@ export default function DeleteAccountForm() {
       <div role="status" className="rounded-2xl bg-white/80 border border-slate-200 p-6">
         <p className="text-[#0F172A] font-semibold">
           Your account and its data have been deleted.
+        </p>
+        <p className="mt-3 text-[#334155]">
+          If you had a subscription, cancel it in Google Play or the App Store to stop billing.
         </p>
       </div>
     );
@@ -110,6 +126,9 @@ export default function DeleteAccountForm() {
           </label>
           <input
             id="da-email"
+            ref={emailRef}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? "da-error" : undefined}
             type="email"
             autoComplete="email"
             required
@@ -130,13 +149,16 @@ export default function DeleteAccountForm() {
           className="space-y-4"
         >
           <p className="text-[#334155]">
-            We sent a 6-digit code to <strong>{cleanEmail}</strong>. It is valid for 10 minutes.
+            We sent a 6-digit code to <strong>{cleanEmail}</strong>. It is valid for at least 10 minutes.
           </p>
           <label htmlFor="da-otp" className="block text-[#0F172A] font-medium">
             6-digit code
           </label>
           <input
             id="da-otp"
+            ref={otpRef}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? "da-error da-otp-hint" : "da-otp-hint"}
             type="text"
             inputMode="numeric"
             autoComplete="one-time-code"
@@ -145,6 +167,9 @@ export default function DeleteAccountForm() {
             onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
             className={inputCls}
           />
+          <p id="da-otp-hint" className="text-sm text-[#64748B]">
+            After 5 wrong attempts, wait 10 minutes before trying again.
+          </p>
           <label className="flex items-start gap-3 text-[#334155]">
             <input
               type="checkbox"
@@ -170,11 +195,25 @@ export default function DeleteAccountForm() {
             >
               Resend code
             </button>
+            <button
+              type="button"
+              disabled={pending}
+              onClick={() => {
+                setStep("email");
+                setOtp("");
+                setConfirmed(false);
+                setError(null);
+                setInfo(null);
+              }}
+              className="text-[#1D4ED8] hover:text-[#3B82F6] underline disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              Use a different email
+            </button>
           </div>
         </form>
       )}
       {error && (
-        <p role="alert" className="mt-4 text-red-600">
+        <p id="da-error" role="alert" className="mt-4 text-red-600">
           {error}
         </p>
       )}
