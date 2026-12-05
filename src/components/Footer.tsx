@@ -146,6 +146,19 @@ export default function Footer() {
             Made with care for mental wellness
           </p>
         </div>
+
+        {/* Legal links */}
+        <div className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2">
+          <Link href="/privacy-policy" className="text-slate-400 hover:text-[#60A5FA] transition-colors text-[12px]">
+            Privacy Policy
+          </Link>
+          <Link href="/terms" className="text-slate-400 hover:text-[#60A5FA] transition-colors text-[12px]">
+            Terms of Service
+          </Link>
+          <Link href="/delete-account" className="text-slate-400 hover:text-[#60A5FA] transition-colors text-[12px]">
+            Delete Account
+          </Link>
+        </div>
       </div>
     </footer>
   );
