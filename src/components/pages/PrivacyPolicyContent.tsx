@@ -20,8 +20,8 @@ export default function PrivacyPolicyContent() {
       <p className="text-[#64748B] text-sm mb-8">Last updated: 5 December 2026</p>
 
       <p className={pCls}>
-        This Privacy Policy explains how Tranquil AI (&quot;Tranquil AI&quot;, &quot;we&quot;,
-        &quot;us&quot;) collects, uses, shares and protects your personal data when you use the
+        This Privacy Policy explains how Tranquil AI, operated by Tranquil Labs Private Limited (&quot;Tranquil AI&quot;,
+        &quot;we&quot;, &quot;us&quot;), collects, uses, shares and protects your personal data when you use the
         Tranquil AI mobile app and related services. By using the app you agree to the practices
         described here. Our <Link href="/terms" className={linkCls}>Terms of Service</Link> also
         apply. You must be 18 or older, or have parental or guardian consent where the law
