@@ -44,7 +44,10 @@ export default function DeleteAccountForm() {
   const emailRef = useRef<HTMLInputElement>(null);
   const otpRef = useRef<HTMLInputElement>(null);
 
+  const prevStep = useRef<Step>(step);
   useEffect(() => {
+    if (prevStep.current === step) return;
+    prevStep.current = step;
     if (step === "code") otpRef.current?.focus();
     else if (step === "email") emailRef.current?.focus();
   }, [step]);

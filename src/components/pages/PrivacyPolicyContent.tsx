@@ -102,7 +102,7 @@ export default function PrivacyPolicyContent() {
       <p className={pCls}>
         We keep your data while your account is active. When you delete your account, your data
         is deleted immediately from our live database, and database backups are overwritten within 14
-        days. Server logs are rotated automatically by size and are not kept indefinitely. Third
+        days. Server logs are rotated automatically and are not kept indefinitely. Third
         parties keep their own copies under their own policies: OpenAI and OpenRouter (AI
         processing), Resend (email delivery logs), Meta (app event data), and Google Play and Apple
         (purchase records). Sleep data stays on your device; remove it in Apple Health or Health
